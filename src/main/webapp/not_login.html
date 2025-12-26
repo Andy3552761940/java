@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>未登录提示</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft YaHei", sans-serif;
+            background-color: #f5f7fa;
+        }
+        .tip-container {
+            width: 400px;
+            height: 200px;
+            margin: 150px auto;
+            background-color: white;
+            border: 1px solid #e1e4e8;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+        .tip-text {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .login-link {
+            color: #2175d9;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 8px 20px;
+            border: 1px solid #2175d9;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        .login-link:hover {
+            background-color: #2175d9;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="tip-container">
+        <div class="tip-text">你还未登录，点击<a href="login.jsp" class="login-link">此处</a>登录</div>
+        <!-- 自动跳转倒计时（可选，提升用户体验） -->
+        <div style="font-size: 14px; color: #666; margin-top: 20px;">
+            3秒后自动跳转到登录页...
+        </div>
+    </div>
+
+    <script>
+        // 3秒后自动跳转到登录页
+        setTimeout(function() {
+            window.location.href = "login.jsp";
+        }, 3000);
+    </script>
+</body>
+</html>
