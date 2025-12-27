@@ -26,6 +26,15 @@
 		ps.setString(2,psw);
 		ResultSet rs=ps.executeQuery();     //这里不需要参数
 		if(rs.next()){
+			String role = "editor";
+			if (name != null) {
+				String lowerName = name.toLowerCase();
+				if ("administrator".equalsIgnoreCase(name) || lowerName.startsWith("admin")) {
+					role = "admin";
+				}
+			}
+			session.setAttribute("loginUser", name);
+			session.setAttribute("userRole", role);
 			response.sendRedirect("news_management.jsp");
 		}else{
 			out.print("<script> alert('您没有注册！');window.location='loginForm.html';</script>");

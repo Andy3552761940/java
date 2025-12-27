@@ -120,6 +120,7 @@ window.onload = function() {
                 if (correctUsername.equals(username.trim()) && correctPassword.equals(password.trim())) {
                     // 1. 设置session标识登录状态（核心：用于管理员页面验证）
                     session.setAttribute("loginAdmin", username.trim());
+                    session.setAttribute("userRole", "super_admin");
                     
                     // 2. 处理免登录cookie（3天有效期）
                     if ("on".equals(remember)) {

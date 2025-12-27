@@ -10,8 +10,11 @@
 <title>Insert title here</title>
 <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4bb3d1">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.1/css/bootstrap.min.css" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.1/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="style.css">
 <style>
     .carousel-item img {
       height: 350px; 
@@ -89,11 +92,12 @@
 
 <jsp:include page="header.html" flush="true"></jsp:include>
 <div class="btn-group">
-    <button type="button" class="btn btn-primary">首页</button>
-    <button type="button" class="btn btn-primary">专业介绍</button>
-    <button type="button" class="btn btn-primary">师资队伍</button>
-    <button type="button" class="btn btn-primary">教学科研</button>
-    <button type="button" class="btn btn-primary">学生工作</button>
+    <a href="index.jsp" class="btn btn-primary">首页</a>
+    <a href="smart_platform.jsp" class="btn btn-primary">智能平台</a>
+    <a href="#" class="btn btn-primary">专业介绍</a>
+    <a href="#" class="btn btn-primary">师资队伍</a>
+    <a href="#" class="btn btn-primary">教学科研</a>
+    <a href="#" class="btn btn-primary">学生工作</a>
   </div>
 
 
@@ -159,7 +163,7 @@
                         String newsTitle = rs.getString("title");
             %>
                 <li>
-                    <a href="newspage.jsp?id=<%=newsId%>" class="item-title">
+                    <a href="newspage.jsp?id=<%=newsId%>" class="item-title" data-track-category="news">
                         <%=newsTitle%>
                     </a>
                 </li>
@@ -202,7 +206,7 @@
                         String noticeTitle = rs.getString("title");
             %>
                 <li>
-                    <a href="noticepage.jsp?id=<%=noticeId%>" class="item-title">
+                    <a href="noticepage.jsp?id=<%=noticeId%>" class="item-title" data-track-category="notice">
                         <%=noticeTitle%>
                     </a>
                 </li>
@@ -244,7 +248,7 @@
                         String activityTitle = rs.getString("title");
             %>
                 <li>
-                    <a href="activitypage.jsp?id=<%=activityId%>" class="item-title">
+                    <a href="activitypage.jsp?id=<%=activityId%>" class="item-title" data-track-category="activity">
                         <%=activityTitle%>
                     </a>
                 </li>
@@ -264,5 +268,7 @@
 </div>
 
 <jsp:include page="foot.html" flush="true"></jsp:include>
+<script src="source/pwa.js"></script>
+<script src="source/insights.js"></script>
 </body>
 </html>

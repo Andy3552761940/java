@@ -1,0 +1,15 @@
+{
+  "name": "智能运营中台",
+  "short_name": "智能中台",
+  "start_url": "index.jsp",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4bb3d1",
+  "icons": [
+    {
+      "src": "source/pwa-icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
